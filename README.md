@@ -42,7 +42,7 @@ stored in the file; set the variable, or edit the file). Cron jobs need
 ### One-off refresh
 
 ```bash
-cd /home/rpletka/labadmin/vdefend-virtual-patching
+cd /home/labadmin/vdefend-virtual-patching
 python3 refresh_profiles.py
 ```
 
@@ -52,7 +52,7 @@ Add to crontab (`crontab -e`):
 
 ```
 # Refresh vDefend virtual patch profiles daily at 02:00 UTC
-0 2 * * * cd /home/rpletka/labadmin/vdefend-virtual-patching && python3 refresh_profiles.py >> /var/log/vdefend-refresh.log 2>&1
+0 2 * * * cd /home/labadmin/vdefend-virtual-patching && python3 refresh_profiles.py >> /var/log/vdefend-refresh.log 2>&1
 ```
 
 The script exits 0 when all profiles are up to date and 1 if any profile
