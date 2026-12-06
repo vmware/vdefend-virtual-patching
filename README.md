@@ -39,6 +39,9 @@ The script reads its NSX connection from `refresh_config.py`, which takes
 stored in the file; set the variable, or edit the file). Cron jobs need
 `NSX_PASSWORD` set in the crontab or the job's environment.
 
+To keep the settings in one place, copy `.credentials_example` to `.credentials`,
+fill it in, and run `source .credentials` before `refresh_profiles.py`.
+
 ### One-off refresh
 
 ```bash
