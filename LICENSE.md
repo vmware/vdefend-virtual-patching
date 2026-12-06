@@ -5,7 +5,7 @@ to CA, Inc., which is the Broadcom Inc. corporate affiliate that distributes thi
 software.
 You are hereby granted a non-exclusive, worldwide, royalty-free license under
 Broadcom’s copyrights to use, copy, modify, and distribute this software in
-source code or binary form solely for use in connectionwith Broadcom products.
+source code or binary form solely for use in connection with Broadcom products.
 Feedback provided by you to Broadcom or its affiliates or any changes you make to
 this software may be freely used by Broadcom or its affiliates for any purpose
 and in combination with any products, such as to improve or enhance Broadcom or
