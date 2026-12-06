@@ -4,3 +4,16 @@ __pycache__/
 *.pyc
 vdefend-virtual-patching-demo/
 nessus-mock-for-flowgen/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Environment and virtualenvs
+.env*
+venv/
+.venv/
+
+# Logs
+*.log
