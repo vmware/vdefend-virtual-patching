@@ -12,7 +12,7 @@ Run directly:
     python3 refresh_profiles.py
 
 Typical cron usage (see README.md for full setup):
-    0 2 * * * cd /home/rpletka/labadmin/vdefend-virtual-patching && python3 refresh_profiles.py >> /var/log/vdefend-refresh.log 2>&1
+    0 2 * * * cd /home/labadmin/vdefend-virtual-patching && python3 refresh_profiles.py >> /var/log/vdefend-refresh.log 2>&1
 """
 
 import json

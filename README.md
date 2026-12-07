@@ -1,6 +1,6 @@
 # vDefend IDPS Virtual Patching Automation
 
-**GitHub:** [stijnvanveerdeghem-eng/vdefend-virtual-patching](https://github.com/stijnvanveerdeghem-eng/vdefend-virtual-patching)
+**GitHub:** [vmware/vdefend-virtual-patching](https://github.com/vmware/vdefend-virtual-patching)
 
 This repository contains a standalone, Python-based automation tool that demonstrates the power of **vDefend IDPS** for virtual patching. It integrates with Nessus vulnerability scans to automatically deploy targeted IDPS signatures to protect vulnerable workloads.
 
@@ -39,10 +39,13 @@ The script reads its NSX connection from `refresh_config.py`, which takes
 stored in the file; set the variable, or edit the file). Cron jobs need
 `NSX_PASSWORD` set in the crontab or the job's environment.
 
+To keep the settings in one place, copy `.credentials_example` to `.credentials`,
+fill it in, and run `source .credentials` before `refresh_profiles.py`.
+
 ### One-off refresh
 
 ```bash
-cd /home/rpletka/labadmin/vdefend-virtual-patching
+cd /home/labadmin/vdefend-virtual-patching
 python3 refresh_profiles.py
 ```
 
@@ -52,7 +55,7 @@ Add to crontab (`crontab -e`):
 
 ```
 # Refresh vDefend virtual patch profiles daily at 02:00 UTC
-0 2 * * * cd /home/rpletka/labadmin/vdefend-virtual-patching && python3 refresh_profiles.py >> /var/log/vdefend-refresh.log 2>&1
+0 2 * * * cd /home/labadmin/vdefend-virtual-patching && python3 refresh_profiles.py >> /var/log/vdefend-refresh.log 2>&1
 ```
 
 The script exits 0 when all profiles are up to date and 1 if any profile
