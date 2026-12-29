@@ -115,10 +115,14 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def _serve_file(self, filepath: Path):
-        if not filepath.exists():
+        # Only serve regular files that resolve to somewhere inside STATIC_DIR.
+        root = os.path.realpath(STATIC_DIR)
+        full = os.path.realpath(filepath)
+        if not full.startswith(root + os.sep) or not os.path.isfile(full):
             self.send_response(404)
             self.end_headers()
             return
+        filepath = Path(full)
         mime, _ = mimetypes.guess_type(str(filepath))
         body = filepath.read_bytes()
         self.send_response(200)
